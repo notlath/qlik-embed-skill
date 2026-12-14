@@ -1,14 +1,26 @@
 name: qlik-embedding
 description: Integrate Qlik analytics into an existing application and trust boundary.
-version: "1.0.0"
+version: "1.1.0"
 purpose: Match the smallest sufficient analytics experience to a verified deployment.
-activation_triggers: [embedding, technology selection, custom Qlik visualization, authentication, security review, architecture review, troubleshooting, optimization, migration]
+activation_triggers: [opportunity assessment, targeted integration assessment, embedding, technology selection, custom Qlik visualization, authentication, security review, architecture review, troubleshooting, optimization, migration]
 supported_environments:
   cloud: Check tenant capabilities, region, subscription and capacity.
   windows: Record the exact Sense Enterprise release, patch and virtual proxy.
   desktop: Evaluate local development only. Verify Desktop-specific API and license support before proposing a prototype.
-required_inputs: [deployment and release, user journey, identity boundary, resource types, operating constraints]
+required_inputs:
+  for_method_selection: [deployment and release, user journey, identity boundary, resource types, operating constraints]
 assessment:
+  scope: Infer the starting point from the request. Inspect relevant local evidence before asking questions. Keep assessment-only work read-only.
+  discovery:
+    when: The developer wants to know whether or where Qlik could help.
+    inspect: Follow user journeys from navigation to routes, components and data sources. Look for decisions users already make with tables, reports or exports.
+    deliver: For each plausible candidate, cite the file or route, identify the audience and question, explain the benefit, and flag data availability and access constraints. Prioritize by evidence and feasibility. Report when the evidence supports no candidate.
+    unknowns: Record missing Qlik deployment or content details as open feasibility questions. A preliminary opportunity assessment can proceed without them.
+  targeted:
+    when: The request names a page, workflow, Qlik object or preferred approach.
+    inspect: Start at the named target and trace its rendering, identity, data access and deployment dependencies. Check the proposed method against the installed release and required interactions.
+    deliver: Explain fit, blockers and the smallest viable next step. Preserve the requested approach when supported. If it fails a requirement, cite the constraint and identify a supported alternative if available.
+    action: For an implementation request, continue through implementation_workflow once material prerequisites are established.
   application: Inspect manifests, locks, entry points, route boundaries and configuration templates for language, framework versions, rendering, dependencies, auth sessions, state, fetching, Qlik calls and security controls.
   infrastructure: Trace deployment manifests from browser to Qlik through DNS, proxies, load balancers, firewall and WebSocket upgrades. Record hosting, hybrid links, persistent or serverless runtime, origins and environment-specific settings.
   access: Identify tenant, entitlements, spaces or streams, apps, sheets, objects, data reduction and identity mapping. Inspect variable names and secret references without printing values.
@@ -46,8 +58,8 @@ migration_procedures: references/operations.yaml
 validation_procedures: references/operations.yaml
 output_requirements:
   - Scale the response to the request. Report applicable codebase, infrastructure and requirement findings.
-  - Identify selected method, supporting APIs, compatibility, reasons, trade-offs and rejected alternatives. Describe authentication, authorization, risks and mitigations.
-  - List dependency and configuration changes, implementation or plan, performance findings, test evidence, unresolved assumptions and official references.
+  - When recommending an architecture, identify the selected method, supporting APIs, compatibility, reasons, trade-offs and rejected alternatives. Describe authentication, authorization, risks and mitigations.
+  - For implementation or operational work, list dependency and configuration changes, implementation or plan, performance findings, test evidence, unresolved assumptions and official references.
 reference_documentation: references/decisions.yaml
 acceptance_criteria:
   - Trace each material choice to local evidence and dated official guidance. Distinguish observed results, assumptions and untested conditions.

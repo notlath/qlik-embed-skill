@@ -35,7 +35,17 @@ cp -R qlik-embedding "$skills_dir/"
 
 Open your coding agent in the application repository. Invoke `/qlik-embedding` in Claude Code or `$qlik-embedding` in Codex, followed by your request.
 
-**Assess a new integration in Claude Code**
+**Explore where Qlik would fit**
+
+If you are still choosing a use case, start with a read-only assessment. Ask the agent to connect each suggestion to a page or workflow it finds in your codebase.
+
+```text
+$qlik-embedding Inspect this application and identify where embedded analytics could help its users. For each promising location, name the route or component, explain what question the analytics could answer, and flag any access or deployment constraints. Keep this pass read-only.
+```
+
+**Assess a specific integration**
+
+If you already have a page, sheet, chart, or embedding method in mind, name it in your request. The agent can focus its inspection on that integration and check whether it fits your authentication and deployment setup.
 
 ```text
 /qlik-embedding We need to show one existing Qlik Cloud sheet to signed-in customers. Inspect this app’s login flow and deployment configuration. Recommend an embedding method and explain how Qlik will enforce each customer’s access. Give me a plan before changing code.
