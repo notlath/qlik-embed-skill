@@ -6,6 +6,7 @@ sources:
   embed: https://qlik.dev/embed/qlik-embed/
   modes: https://qlik.dev/embed/qlik-embed/parameters/
   auth: https://qlik.dev/embed/qlik-embed/authenticate/connect-qlik-embed/
+  m2m: https://qlik.dev/authenticate/oauth/getting-started-oauth-m2m/
   sdk: https://qlik.dev/changelog/87-qlik-api-introduction/
   impersonation: https://qlik.dev/authenticate/oauth/guiding-principles-oauth-impersonation/
   anonymous: https://qlik.dev/embed/qlik-embed/quickstart/qlik-embed-anonymous-tutorial/
@@ -27,6 +28,14 @@ method_evidence:
   verified_on: '2026-12-14'
   evidence: [comparison, availability, embed, modes, sdk]
 scenario_decisions:
+  cloud_viewer:
+    choice: For interactive sign-in prefer OAuth SPA with authorization code and PKCE when no privileged exchange is needed. A shared identity provider can simplify sign-in. For an existing Qlik session verify the viewer, embed mode and browser cookie behavior. For host-managed sign-in with an independent identity provider consider impersonation only with a trusted backend enforcing viewer and tenant entitlements.
+    evidence: [auth, impersonation, cookies]
+    verified_on: '2026-12-14'
+  cloud_service:
+    choice: Reserve privileged OAuth M2M client credentials for authorized backend workloads. Check effective roles and scopes. Never send service tokens to browsers or substitute a service identity for viewer authorization.
+    evidence: [m2m, impersonation]
+    verified_on: '2026-12-14'
   existing_dashboard:
     choice: Start with a sheet UI in qlik-embed. Verify extensions and navigation. Consider a generated iframe when the host only accepts a URL and permits the required session.
     evidence:
@@ -35,7 +44,7 @@ scenario_decisions:
     - auth
     verified_on: '2026-12-14'
   server_rendered:
-    choice: Render a shell on the server and mount analytics after hydration. For Cloud interactive sign-in use a public SPA OAuth client with authorization code and PKCE where supported. For host-managed SSO evaluate confidential server-side impersonation only after verifying host identity and entitlements.
+    choice: Render a shell on the server and mount analytics after hydration. For Cloud apply cloud_viewer independently of server rendering.
     evidence:
     - auth
     - impersonation

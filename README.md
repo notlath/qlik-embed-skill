@@ -59,6 +59,12 @@ $qlik-embedding Our embedded sheet loads in staging but stays blank in productio
 
 For client-managed deployments, include the installed Qlik Sense release if you know it. For troubleshooting, include the expected behavior and a redacted error message. Keep tokens, private keys, and client secrets out of prompts.
 
+## Security reviews
+
+The skill checks access and exposure on every task. Styling and minor diagnosis stay focused. Integration changes include affected controls and verification gaps. Architecture decisions, impersonation, multi-tenant or sensitive data flows, anonymous access, audits and production reviews trigger a [comprehensive assessment](qlik-embedding/references/security.md) with threats, prioritized findings, residual risks and a [verification plan](qlik-embedding/references/validate.md).
+
+For example, ask “Review our customer portal’s Qlik impersonation flow and tenant switching. Separate confirmed findings from assumptions and list the evidence needed for production readiness.”
+
 ## Enterprise configuration
 
 The [entry point](qlik-embedding/SKILL.md) routes requests to focused guides. Version 2 replaces the old skill.yaml and operations.yaml files. Update any direct references to those files. For managed installations, review and pin the skill revision and installer version in your deployment process.

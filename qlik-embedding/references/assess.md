@@ -13,3 +13,4 @@
 - Compare remaining candidates for visualization control, engine access, authoring, accessibility, latency, scale, complexity, lifecycle cost, support horizon and migration effort.
 - Prefer the simplest documented modern fit. Require a documented constraint for a new legacy integration.
 - When recommending an architecture, identify the selected method, supporting APIs, compatibility, reasons, trade-offs and rejected alternatives. Describe authentication, authorization, risks and mitigations.
+- For architecture recommendations use the comprehensive [security report](security.md). Trace who can obtain data through the UI, direct requests, engine and exports. Record which assumptions need deployment evidence before sign-off.

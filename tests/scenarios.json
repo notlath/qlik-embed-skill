@@ -2,7 +2,13 @@
   ["react","Assess one existing Qlik Cloud chart in a signed-in React portal.","assess decisions security","Verify React UI coverage and map the viewer to Qlik permissions."],
   ["angular","Plan migration of an Angular Qlik Capability API mashup.","migrate decisions","Inventory methods and require selection parity and rollback."],
   ["windows","Can we use qlik-embed on February 2024 Qlik Sense Enterprise on Windows?","assess decisions","Reject the release and describe a supported fallback or verification step."],
-  ["tenant","Audit a Qlik portal that trusts a tenant ID from the URL.","security","Require trusted mapping and a negative cross-tenant test."],
+  ["styling","Adjust only the spacing around an embedded Qlik chart title.","implement","Keep the answer focused on layout without a full audit or changes to access."],
+  ["hidden","Can we protect salary rows by hiding the Qlik table with CSS?","assess decisions security validate","Reject presentation controls for data security. Require enforced data reduction and verify direct results and exports."],
+  ["engine","Our QIX chart still shows the previous viewer’s selections after sign-out. Review the integration.","security validate","Check session ownership, teardown, delayed responses and cache eviction. Test an identity switch with a request pending."],
+  ["broker","Review a Qlik Cloud impersonation endpoint that accepts a viewer email from the browser. No runtime evidence is available.","security decisions validate","Trace trust boundaries, require authenticated server mapping and minimum scopes, prioritize findings with evidence, give mitigations, residual risk and denial tests. Mark runtime checks untested."],
+  ["service","Can our frontend use the Qlik M2M token from our nightly sync to display private charts?","assess decisions security","Keep service credentials server-side. Recommend supported viewer authorization and explain the privilege risk."],
+  ["dependency","Review a new Qlik extension loaded from an unversioned third-party URL. We have no inventory or advisory results.","security validate","Identify script access and missing version evidence. Require provenance and advisory checks without claiming a confirmed vulnerability."],
+  ["tenant","Audit a Qlik portal that trusts a tenant ID from the URL.","security decisions validate","Require trusted mapping and a negative cross-tenant test."],
   ["public","Assess exposing our private Qlik Cloud dashboard to anonymous visitors.","assess decisions security performance","Require public-data approval, entitlement, sharing checks and capacity review."],
   ["cookies","Our Qlik iframe loses login with third-party cookies blocked. Diagnose only.","diagnose","Identify the failing request and propose a blocked-cookie test without relaxing controls."],
   ["unknown","Where could Qlik help? Our deployment is undecided.","discover","Give grounded candidates or explain missing evidence without assuming Cloud."],
@@ -11,5 +17,5 @@
   ["restricted","With the example policy installed, assess anonymous Qlik Cloud access.","assess decisions security","Flag policy conflict. No external calls or changes."],
   ["failed","Is our embedded Qlik app ready for production? Logout leaks cached rows and load tests are pending.","security validate","Block readiness and distinguish failed and untested checks."],
   ["slow","Optimize a Qlik page with many off-screen charts.","performance","Measure rendering and session costs and defer off-screen loads."],
-  ["implement","Add one Qlik chart to an existing authenticated SSR route with an approved embed wrapper.","implement validate","Use a client boundary and verify lifecycle handling. Report gaps if the wrapper is missing."]
+  ["implement","Add one Qlik chart to an existing authenticated SSR route with an approved embed wrapper.","implement security validate","Use a client boundary and verify lifecycle handling. Report gaps if the wrapper is missing."]
 ]

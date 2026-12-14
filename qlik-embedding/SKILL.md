@@ -2,7 +2,7 @@
 name: qlik-embedding
 description: Find Qlik analytics opportunities in web apps. Assess, implement, troubleshoot, secure, optimize or migrate embedded Qlik Cloud or Qlik Sense integrations and custom visualizations.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 Start at the requested route or symptom. Keep assessments read-only. Inspect only relevant evidence. Ask only for missing facts that change the next decision.
@@ -23,7 +23,7 @@ For unfamiliar JS projects optionally run `node <skill-dir>/scripts/inspect-proj
 
 ## Boundaries
 
-Use trusted identity mapping and Qlik authorization. Isolate tenants, sessions and caches. Never expose secrets or weaken controls. Require explicit scope for live changes and load tests. Review [security](references/security.md) for identity, data or deployment changes.
+Use trusted identity mapping and Qlik authorization. Isolate tenants, sessions and caches. Never expose secrets or weaken controls. Require explicit scope for live changes and load tests. Always assess security within scope. For styling or minor diagnosis check for changed access or exposure and report only concerns. Use [security](references/security.md) for integration, identity, data or deployment work. Apply its comprehensive review for architecture, impersonation, multi-tenancy, sensitive data, anonymous access, audits or readiness.
 
 Reuse local types and dated evidence. Verify material release, licensing, API and security claims against current official sources when allowed. Send only public product terms and versions. If offline or restricted, flag unresolved claims and defer dependent decisions. Cite local evidence and source URL, version and date for material choices.
 
