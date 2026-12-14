@@ -1,20 +1,27 @@
 # Qlik embedding agent skill
 
-Use this skill when you want to embed Qlik analytics in an application, review an existing mashup, or diagnose an integration problem. Your coding agent inspects the application first and uses the Qlik deployment, identity flow, and required user experience to guide its recommendation.
+Use `qlik-embedding` with your coding agent to embed Qlik analytics in an application or maintain an existing integration. The agent inspects your codebase before recommending an embedding method. It accounts for your Qlik Cloud tenant or Qlik Sense Enterprise on Windows release, your users’ access rights, and how much control you need over the interface.
 
-## Install with npx
+## Install
 
-From the application project where you want to use the skill, run the following command with Node.js 22.20 or later. Replace `OWNER/REPO` with the GitHub repository containing this skill.
+With Node.js 22.20 or later, run this command from the **application repository** where you want to use the skill:
 
 ```sh
-npx skills add OWNER/REPO --skill qlik-embedding
+npx skills add notlath/qlik-embed-skill --skill qlik-embedding
 ```
 
-Choose Claude Code, Codex, or another supported agent when prompted. For Claude Code specifically, append `-a claude-code`. Add `-g` for a personal installation across projects. If you received a local copy, replace `OWNER/REPO` with the absolute path to the folder containing the skill’s `SKILL.md`. See the [skills CLI documentation](https://github.com/vercel-labs/skills#install-a-skill).
+To install for both Claude Code and Codex explicitly, run:
 
-## Manual Codex installation
+```sh
+npx skills add notlath/qlik-embed-skill --skill qlik-embedding -a claude-code codex
+```
 
-From the root of this repository, copy the skill into your personal Codex skills directory. In Bash or Zsh, run the following commands.
+The default installation applies to the current project. Add `-g` to use the skill across projects. For other agents and local installation options, see the [skills CLI documentation](https://github.com/vercel-labs/skills#install-a-skill).
+
+<details>
+<summary>Manual installation for Codex</summary>
+
+From a local copy of this skill repository, run the following in Bash or Zsh. Then open a new Codex session in your application repository.
 
 ```sh
 skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
@@ -22,16 +29,31 @@ mkdir -p "$skills_dir"
 cp -R qlik-embedding "$skills_dir/"
 ```
 
-Then open a new Codex session in the application repository where you want to use the skill.
+</details>
 
-## Try it
+## Use the skill
 
-In Claude Code, invoke `/qlik-embedding`. In Codex, use `$qlik-embedding`. Follow the skill name with a request such as this one. See [Claude Code skills](https://code.claude.com/docs/en/skills).
+Open your coding agent in the application repository. Invoke `/qlik-embedding` in Claude Code or `$qlik-embedding` in Codex, followed by your request.
 
-> Assess how we can embed one existing Qlik Cloud sheet in this app. Inspect our authentication and deployment configuration, recommend an embedding method, and identify what we need to verify before implementation.
+**Assess a new integration in Claude Code**
 
-For implementation or troubleshooting, include the Qlik environment, the release if client-managed, and the behavior you need or observe. Keep credentials and tokens out of prompts.
+```text
+/qlik-embedding We need to show one existing Qlik Cloud sheet to signed-in customers. Inspect this app’s login flow and deployment configuration. Recommend an embedding method and explain how Qlik will enforce each customer’s access. Give me a plan before changing code.
+```
 
-## Explore the skill
+**Troubleshoot an existing integration in Codex**
 
-Start with the [skill entry point](qlik-embedding/SKILL.md). The [decision reference](qlik-embedding/references/decisions.yaml) covers common deployment scenarios and links to official documentation. The [operations reference](qlik-embedding/references/operations.yaml) covers troubleshooting, migration, and validation.
+```text
+$qlik-embedding Our embedded sheet loads in staging but stays blank in production when third-party cookies are blocked. Trace the embedding and session setup in this repository. Identify the likely cause and a test that would confirm it.
+```
+
+For client-managed deployments, include the installed Qlik Sense release if you know it. For troubleshooting, include the expected behavior and a redacted error message. Keep tokens, private keys, and client secrets out of prompts.
+
+## Skill files
+
+| File | What it contains |
+| --- | --- |
+| [SKILL.md](qlik-embedding/SKILL.md) | Agent entry point and activation description |
+| [skill.yaml](qlik-embedding/skill.yaml) | Canonical assessment, security, and implementation workflow |
+| [decisions.yaml](qlik-embedding/references/decisions.yaml) | Embedding and authentication choices for eight scenarios, with official sources |
+| [operations.yaml](qlik-embedding/references/operations.yaml) | Troubleshooting, migration, performance, and validation procedures |
