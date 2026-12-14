@@ -1,0 +1,19 @@
+deployment:
+  platform: qlik-cloud
+  approved_regions:
+    - europe
+authentication:
+  approved_methods:
+    - oauth-spa-pkce
+    - oauth-impersonation
+  anonymous_access: false
+security:
+  require_tenant_isolation: true
+  require_negative_access_tests: true
+  allow_external_research: false
+architecture:
+  preferred_framework: qlik-embed
+  allow_legacy_for_new_projects: false
+performance:
+  first_chart_p95_ms: 3000
+  selection_p95_ms: 1000

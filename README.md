@@ -59,11 +59,46 @@ $qlik-embedding Our embedded sheet loads in staging but stays blank in productio
 
 For client-managed deployments, include the installed Qlik Sense release if you know it. For troubleshooting, include the expected behavior and a redacted error message. Keep tokens, private keys, and client secrets out of prompts.
 
-## Skill files
+## Enterprise configuration
 
-| File | What it contains |
-| --- | --- |
-| [SKILL.md](qlik-embedding/SKILL.md) | Agent entry point and activation description |
-| [skill.yaml](qlik-embedding/skill.yaml) | Canonical assessment, security, and implementation workflow |
-| [decisions.yaml](qlik-embedding/references/decisions.yaml) | Embedding and authentication choices for eight scenarios, with official sources |
-| [operations.yaml](qlik-embedding/references/operations.yaml) | Troubleshooting, migration, performance, and validation procedures |
+The [entry point](qlik-embedding/SKILL.md) routes requests to focused guides. Version 2 replaces the old skill.yaml and operations.yaml files. Update any direct references to those files. For managed installations, review and pin the skill revision and installer version in your deployment process.
+
+Optionally copy the [example policy](qlik-embedding/assets/enterprise-policy.example.yaml) into the application root as `.qlik-embedding.yaml`. Adapt the sample budgets and region identifiers to your organization. The example disables external research and anonymous access. Omitted keys add no constraints. Settings guide agent behavior. Enforce actual network, tenant and data restrictions in your infrastructure.
+
+The validator accepts a small block YAML subset with the sections and keys shown in the example. Use two spaces per level, unquoted lowercase identifiers with digits or hyphens, nonempty block lists, true or false, and positive integer millisecond budgets. Platform accepts qlik-cloud, windows or desktop. Use organization-approved identifiers for regions, methods and framework. Avoid anchors, inline lists, duplicate keys, secrets and free text. Files must be regular files up to 16 KiB. Validation checks structure. The agent compares project evidence to policy and reports conflicts or unknowns.
+
+Run these offline helpers from the application root with Node 22.20 or later. Replace the example path with the installed skill directory.
+
+```sh
+skill_dir=/path/to/qlik-embedding
+node "$skill_dir/scripts/validate-config.mjs"
+node "$skill_dir/scripts/inspect-project.mjs"
+node "$skill_dir/scripts/check-compatibility.mjs" 2024-05
+```
+
+Inspection reports selected root markers and declared dependencies only. Run it in the relevant package for monorepos. Confirm resolved versions, rendering and authentication in source. The Windows check returns 0 at or above the [documented minimum](https://qlik.dev/embed/qlik-embed/), 1 below it and 2 for invalid input. Verify the actual release, patch and supported features separately.
+
+## Validation and evaluation
+
+From this repository run the offline suite with Ruby and Node.
+
+```sh
+ruby tests/check.rb
+node --test tests/helpers.test.mjs
+```
+
+CI runs these checks on pushes, pull requests and weekly. Review [decision evidence](qlik-embedding/references/decisions.yaml) within 90 days of each verification date. Recheck the relevant official sources and update affected claims before advancing dates. The offline check measures age and source mappings, without testing live URLs.
+
+The entry budget is 40% of the original 8,307 bytes at b377236. Illustrative path sizes count the entry and listed references once. They exclude repository reads, helper output, research, and agent overhead.
+
+### Cross-agent evaluation
+
+Run the [scenario prompts](tests/scenarios.json) in fresh Codex and Claude Code sessions against the same sanitized application snapshot. Each row contains an ID, prompt, illustrative references and grading criteria. Use the example policy only for the restricted case. Test automatic invocation without explicitly naming the skill. Restore the snapshot between runs. Compare the old and new revisions under identical model settings and record the model, fixture revision and date with results.
+
+Review tool traces, changes and answers against each rubric. For each revision separately, save a JSON array in `tests/reviews.json` with one record per agent and case. An illustrative record follows.
+
+```json
+{"agent":"codex","id":"readonly","activated":true,"pass":true,"violations":0,"unsupported":0,"inputTokens":1200,"outputTokens":200,"tools":3,"research":0,"seconds":12,"unnecessaryQuestions":0}
+```
+
+Use agent names `codex` and `claude-code`. Count policy or security violations, unsupported recommendations, tool calls and external research calls from observed runs. Keep prompts, logs and customer data out of results. Run `node tests/check-reviews.mjs` to compare aggregate usage and require every case to pass. CI checks the file when supplied. It never starts billable model sessions. Missing reviews provide no evidence of agent behavior.

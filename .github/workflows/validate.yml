@@ -1,0 +1,23 @@
+name: Validate Qlik skill
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 6 * * 1'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: ruby tests/check.rb
+      - run: node --test tests/helpers.test.mjs
+      - if: hashFiles('tests/reviews.json') != ''
+        run: node tests/check-reviews.mjs

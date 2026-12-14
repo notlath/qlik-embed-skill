@@ -1,4 +1,4 @@
-verified_on: "2026-12-14"
+---
 version_policy: Cloud guidance follows the rolling service. Recheck tenant availability and installed SDK version. Windows minimums apply only to the named feature.
 sources:
   comparison: https://qlik.dev/embed/which-framework/
@@ -13,9 +13,8 @@ sources:
   tenants: https://qlik.dev/embed/qlik-embed/authenticate/multi-environments/
   cookies: https://qlik.dev/embed/iframe/authenticate/third-party-cookie-handling-with-embedded-content/
   lifecycle: https://qlik.dev/changelog/
-  packaging: https://agentskills.io/specification
 methods:
-  qlik-embed: Primary UI framework for Cloud and Enterprise client-managed from May 2024. Match app, sheet, chart or authoring needs to the current mode table. Check extension support and whether the mode uses a frame.
+  qlik-embed: Primary UI framework for Cloud. For client-managed deployments check windows_minimum. Match app, sheet, chart or authoring needs to the current mode table. Check extension support and whether the mode uses a frame.
   iframe: Documented low-code option for a bounded native experience. App Integration URLs open an app in context. Single Integration URLs expose a sheet, object or snapshot. Verify framing policy, browser session and required interactions.
   mashup: A host composition pattern. Select rendering and session technologies separately.
   capability_apis: Treat existing client-coupled mashups as a legacy architecture. Check each method in availability. For example callRepository is deprecated. Determine service support independently for each release.
@@ -24,31 +23,66 @@ methods:
   engine_json: QIX provides stateful associative engine operations over WebSocket. Use a supported client for selections, layouts and paged hypercubes when the host must render data.
   rest: Use documented product-specific endpoints for metadata and management. Verify each endpoint and scope. Windows repository endpoints and Cloud resources differ.
   qlik_api: Cloud SDK for REST and QIX. Pair with embedded UI when needed. Verify product support for each module before using it on Windows.
+method_evidence:
+  verified_on: '2026-12-14'
+  evidence: [comparison, availability, embed, modes, sdk]
 scenario_decisions:
   existing_dashboard:
     choice: Start with a sheet UI in qlik-embed. Verify extensions and navigation. Consider a generated iframe when the host only accepts a URL and permits the required session.
-    evidence: [comparison, modes, auth]
-  react_native_components:
-    choice: Use the React embedding integration for stock charts. For host-rendered components, bind QIX layouts and selections through a supported engine client. Use nebula for a reusable Qlik visualization.
-    evidence: [embed, comparison, sdk]
+    evidence:
+    - comparison
+    - modes
+    - auth
+    verified_on: '2026-12-14'
   server_rendered:
     choice: Render a shell on the server and mount analytics after hydration. For Cloud interactive sign-in use a public SPA OAuth client with authorization code and PKCE where supported. For host-managed SSO evaluate confidential server-side impersonation only after verifying host identity and entitlements.
-    evidence: [auth, impersonation]
+    evidence:
+    - auth
+    - impersonation
+    verified_on: '2026-12-14'
   windows_enterprise:
-    choice: Gate qlik-embed on May 2024 or later. Check virtual proxy prefix, chosen authentication module, session cookie, origin allowlist and WSS path. Confirm a compatible UI on the installed patch. For older releases evaluate documented native URLs or retain a working mashup.
-    evidence: [embed, availability, auth]
+    choice: Gate qlik-embed on windows_minimum. Check virtual proxy prefix, chosen authentication module, session cookie, origin allowlist and WSS path. Confirm a compatible UI on the installed patch. For older releases evaluate documented native URLs or retain a working mashup.
+    evidence:
+    - embed
+    - availability
+    - auth
+    verified_on: '2026-12-14'
   multi_tenant_cloud:
     choice: Resolve permitted tenant and user server-side. Bind each embed to its approved host configuration. Partition tokens, data and sessions. Test tenant switches and same-named resources across tenants.
-    evidence: [tenants, impersonation]
+    evidence:
+    - tenants
+    - impersonation
+    verified_on: '2026-12-14'
   anonymous_cloud:
     choice: Require explicit public-data approval, Anonymous Access entitlement, enabled app sharing, anonymous embed OAuth client and app access code. Check capacity and restrict the published dataset to public content.
-    evidence: [anonymous, entitlement]
+    evidence:
+    - anonymous
+    - entitlement
+    verified_on: '2026-12-14'
   legacy_mashup:
     choice: Inventory Capability methods, extensions and selection behavior. Retain supported functions until a replacement passes parity tests. Prioritize deprecated calls using release-specific evidence.
-    evidence: [comparison, availability, lifecycle]
+    evidence:
+    - comparison
+    - availability
+    - lifecycle
+    verified_on: '2026-12-14'
   blocked_cookies:
     choice: Identify the frame and request that loses its session. For Cloud prefer a documented OAuth-compatible embed mode. Test with third-party cookies blocked. For Windows verify supported same-site deployment and virtual proxy session handling.
-    evidence: [auth, cookies, modes]
-identity_notes:
-  - OIDC can federate sign-in through the configured identity provider. Check whether the resulting embedded flow still needs cookies.
-  - Verify JWT support for the specific tenant or Windows virtual proxy. Keep signing keys server-side and validate issuer, audience, lifetime and identity mapping according to that deployment.
+    evidence:
+    - auth
+    - cookies
+    - modes
+    verified_on: '2026-12-14'
+  react_web_components:
+    choice: Use the React embedding integration for stock charts. For host-rendered components, bind QIX layouts and selections through a supported engine client. Use nebula for a reusable Qlik visualization.
+    evidence:
+    - embed
+    - comparison
+    - sdk
+    verified_on: '2026-12-14'
+windows_minimum:
+  feature: qlik-embed
+  release: 2024-05
+  verified_on: '2026-12-14'
+  evidence:
+  - embed
