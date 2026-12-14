@@ -1,0 +1,26 @@
+performance:
+  - Measure first usable chart and selection-to-render latency at expected concurrency. Record network, engine calculation and DOM costs separately. Compare against agreed budgets and subscription limits.
+  - Load bundles and off-screen objects on demand. Deduplicate identical in-flight reads inside the authorized session. Preserve stable component identity through host re-renders.
+  - Reuse an engine connection only within a compatible identity, app and selection context. On unmount release owned objects, listeners and sockets without closing shared sessions still in use.
+  - Page large hypercubes within documented cell limits. Reject stale page responses after selections. Invalidate caches on selection, reload, grant change and identity change. Avoid private shared caches.
+diagnosis:
+  login_loop_or_expiry: Trace redirects, callback origin, client type, expiry and renewal in redacted logs. Retry once after supported renewal. Show sign-in if it fails.
+  denied_or_empty: Confirm resolved tenant, identity, app and object identifiers, entitlement and Section Access with an authorized test account. Distinguish denied access from an empty selection.
+  blocked_origin: Inspect the failing request and response headers. Match the exact origin to CORS, CSP connect-src, frame-src or frame-ancestors as applicable. Inspect blocked cookies independently.
+  socket_failure: Trace TLS, upgrade, proxy prefix, origin, CSRF requirements for the patch and idle timeout. Check reconnection and session recovery.
+  blank_or_clipped: Check the requested UI against release and extension support, container dimensions at mount, hidden tabs and resize handling.
+  divergent_filters: Compare app, identity, engine session and alternate state. Wait for layout changes and discard obsolete asynchronous results.
+  slow_or_conflicting: Compare fresh mount, repeat navigation and concurrent viewers. Count sockets, requests and listeners. Inspect rendering, hypercube sizes and session limits.
+  deployment_only: Diff sanitized origins, proxy routes, versions, environment injection and IdP callbacks between staging and production.
+migration:
+  - Establish the documented driver and baseline screenshots, selections, accessibility, extension behavior and timing.
+  - Map one legacy route to supported UI or engine calls. Stage behind a reversible route switch. Compare under equivalent identities and restore the previous route if parity fails.
+validation:
+  identity: Exercise sign-in, denial, expiry, renewal, revocation and logout with authorized test identities. Verify denied app and row access and isolation across users, tenants and cached responses.
+  browser: Test each supported browser with production-like HTTPS, redirects, CSP, CORS, cookies blocked and WSS through the deployed proxy.
+  embed: Verify sheet, chart, extension and authorized authoring behavior. Exercise filters, back navigation, themes, keyboard focus, accessible names, narrow screens, rotation, resize and loading, empty, expired and error states.
+  frame: Verify permitted framing origins, frame title, focus transfer, navigation and session persistence.
+  engine: Compare paged results to known selections. Test reconnect, rapid filter changes, canceled renders and teardown.
+  public: In a clean browser confirm only approved public data is reachable. Check removal of sharing and capacity limits.
+  production: Repeat mount and unmount and identity switches. Measure retained resources, latency and peak concurrency. Verify environment-specific configuration, monitoring, secret rotation and rollback.
+  evidence: Record approach, versions, identity class, environment, expected and observed outcomes. Mark each applicable check passed, failed or untested.

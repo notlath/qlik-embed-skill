@@ -1,0 +1,54 @@
+name: qlik-embedding
+description: Integrate Qlik analytics into an existing application and trust boundary.
+version: "1.0.0"
+purpose: Match the smallest sufficient analytics experience to a verified deployment.
+activation_triggers: [embedding, technology selection, custom Qlik visualization, authentication, security review, architecture review, troubleshooting, optimization, migration]
+supported_environments:
+  cloud: Check tenant capabilities, region, subscription and capacity.
+  windows: Record the exact Sense Enterprise release, patch and virtual proxy.
+  desktop: Evaluate local development only. Verify Desktop-specific API and license support before proposing a prototype.
+required_inputs: [deployment and release, user journey, identity boundary, resource types, operating constraints]
+assessment:
+  application: Inspect manifests, locks, entry points, route boundaries and configuration templates for language, framework versions, rendering, dependencies, auth sessions, state, fetching, Qlik calls and security controls.
+  infrastructure: Trace deployment manifests from browser to Qlik through DNS, proxies, load balancers, firewall and WebSocket upgrades. Record hosting, hybrid links, persistent or serverless runtime, origins and environment-specific settings.
+  access: Identify tenant, entitlements, spaces or streams, apps, sheets, objects, data reduction and identity mapping. Inspect variable names and secret references without printing values.
+  requirements: Identify dashboard, sheet, chart, authoring, native styling, custom layout, selections, engine data, public access, tenant isolation and mobile needs. Ask only for unresolved facts that change the decision.
+research:
+  - Inspect local evidence first. Send only generic product names and public version numbers to external research tools.
+  - Check official product documentation, release notes and SDK signatures for the exact UI, method, release and identity flow. Record URL, environment, version or undocumented minimum, and date for each decision.
+  - Resolve conflicts with release-specific documentation. Mark unsupported or unknown combinations and identify the missing evidence.
+decision_rules:
+  - Eliminate candidates that fail release, identity, entitlement, browser or data authorization requirements.
+  - Compare remaining candidates for visualization control, engine access, authoring, accessibility, latency, scale, complexity, lifecycle cost, support horizon and migration effort.
+  - Prefer the simplest documented modern fit. Require a documented constraint for a new legacy integration.
+embedding_selection: references/decisions.yaml
+authentication_selection: references/decisions.yaml
+security:
+  - Map host identity to authorized Qlik identity and tenant on a trusted boundary. Enforce Qlik permissions and Section Access for data reduction. Verify direct resource access independently of visible navigation.
+  - Keep confidential secrets, keys and privileged API keys in a server secret store. Rotate and revoke them. Exclude credentials from repositories, browser bundles, URLs and logs.
+  - Require HTTPS and WSS, exact approved origins and redirect URIs per environment. Configure CORS for permitted requests and CSP for required script, connection, frame and ancestor origins on the appropriate host.
+  - Protect cookie-authenticated state changes against CSRF. Use secure session cookies with appropriate HttpOnly and SameSite attributes. Encode untrusted values and validate frame message origins and senders.
+  - Select minimum scopes and roles. Bound token and session lifetimes. Reauthenticate or renew using the documented flow. On logout or tenant switch release sessions and evict private data.
+  - Audit identity mapping, grants, denial and renewal with redacted correlation identifiers. When a boundary cannot enforce access, identify the required server, proxy or identity change before implementation.
+restrictions: [Keep production origin allowlists bounded, preserve security controls, preserve Qlik permissions, isolate private caches and tokens by authorized principal and tenant]
+implementation_workflow:
+  - Complete assessment and decision. Diagram browser, host server, identity provider and Qlik exchanges including where authorization occurs.
+  - Identify dependencies, exact configuration names and environment ownership from official examples. Pin compatible versions. Follow local conventions and TypeScript types.
+  - Implement one vertical slice through the normal route. Keep browser-only rendering behind the client boundary and credentials on the server. Integrate lifecycle and error handling before adding objects.
+  - Run applicable checks and document deployment configuration, limitations and rollback. Preserve unrelated features.
+customization_levels:
+  basic: Embed an existing sheet or object. Verify chart and extension coverage in the selected UI.
+  advanced: Compose objects with host navigation, theme and filters. Confirm shared selection state and accessible keyboard focus.
+  custom: Request engine data only for native components that require it. Own formatting, accessibility, paging and synchronization.
+performance_requirements: references/operations.yaml
+troubleshooting_procedures: references/operations.yaml
+migration_procedures: references/operations.yaml
+validation_procedures: references/operations.yaml
+output_requirements:
+  - Scale the response to the request. Report applicable codebase, infrastructure and requirement findings.
+  - Identify selected method, supporting APIs, compatibility, reasons, trade-offs and rejected alternatives. Describe authentication, authorization, risks and mitigations.
+  - List dependency and configuration changes, implementation or plan, performance findings, test evidence, unresolved assumptions and official references.
+reference_documentation: references/decisions.yaml
+acceptance_criteria:
+  - Trace each material choice to local evidence and dated official guidance. Distinguish observed results, assumptions and untested conditions.
+  - Claim production readiness only after the applicable deployment, functional, security and load checks pass.
